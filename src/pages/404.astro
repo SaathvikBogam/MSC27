@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
+---
+
+<Base title="Page not found" description="This page is not part of the Model Solvay Conference 2027 site.">
+  <header class="shell page-intro">
+    <p class="kicker">404</p>
+    <h1>This page is not on the programme.</h1>
+    <p class="lede">The link may be old, or the page may not have been published yet.</p>
+    <div class="doc-actions">
+      <a class="button" href={withBase('/')}>Back to home</a>
+    </div>
+  </header>
+</Base>

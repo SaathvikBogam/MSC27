@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { announcements } from '../data/site';
+
+const formatted = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Asia/Kolkata',
+});
+---
+
+<Base
+  title="Announcements"
+  description="News from the organisers of the Model Solvay Conference 2027 at IISER Bhopal."
+>
+  <header class="shell page-intro">
+    <p class="kicker">From the organisers</p>
+    <h1>Announcements</h1>
+    <p class="lede">Updates from the Physics Club on MSC 2027. Newer notes will be added at the top.</p>
+  </header>
+
+  <section class="shell section">
+    <div class="news">
+      {
+        announcements.map((note) => (
+          <article class="panel">
+            <time datetime={note.date}>{formatted.format(new Date(`${note.date}T00:00:00+05:30`))}</time>
+            <h2>{note.title}</h2>
+            {note.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>

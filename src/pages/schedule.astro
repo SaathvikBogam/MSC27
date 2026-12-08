@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { schedule } from '../data/site';
+---
+
+<Base
+  title="Schedule"
+  description="Provisional timetable for the Model Solvay Conference 2027 at IISER Bhopal."
+>
+  <header class="shell page-intro">
+    <p class="kicker">Programme</p>
+    <h1>Schedule</h1>
+    <p class="lede">
+      Two days: the problem is released, teams work, then the solutions are heard. Clock times and
+      calendar dates are still open.
+    </p>
+    <p class="status">Provisional. Times will be confirmed closer to the conference.</p>
+  </header>
+
+  <section class="shell section">
+    <div class="panel">
+      {
+        schedule.map((day) => (
+          <section class="day">
+            <div class="day-head">
+              <h2>{day.label}</h2>
+              <p>{day.note}</p>
+            </div>
+            {day.items.map((item) => (
+              <article class="slot">
+                <time>{item.time}</time>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </article>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</Base>

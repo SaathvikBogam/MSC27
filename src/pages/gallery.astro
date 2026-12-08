@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { gallery } from '../data/site';
+import { withBase } from '../lib/paths';
+
+const plates = ['The hall', 'Working groups', 'The posters', 'The close'];
+---
+
+<Base
+  title="Gallery"
+  description="Photographs from the Model Solvay Conference 2027 at IISER Bhopal."
+>
+  <header class="shell page-intro">
+    <p class="kicker">From the two days</p>
+    <h1>Gallery</h1>
+    <p class="lede">
+      Photographs of the conference will be collected here after MSC 2027. The frames below are
+      waiting for them.
+    </p>
+  </header>
+
+  <section class="shell section">
+    {
+      gallery.length > 0 ? (
+        <div class="photos">
+          {gallery.map((photo) => (
+            <figure>
+              <img src={withBase(photo.src)} alt={photo.alt} />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="plates">
+          {plates.map((label) => (
+            <div class="plate">
+              <strong>{label}</strong>
+              <span>Photograph to come</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </section>
+</Base>

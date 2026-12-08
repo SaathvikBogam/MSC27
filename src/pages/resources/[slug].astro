@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { resources, type Resource } from '../../data/site';
+
+export function getStaticPaths() {
+  return resources.map((resource) => ({
+    params: { slug: resource.slug },
+    props: { resource },
+  }));
+}
+
+interface Props {
+  resource: Resource;
+}
+
+const { resource } = Astro.props;
+---
+
+<Base title={resource.title} description={resource.summary}>
+  <header class="shell page-intro">
+    <p class="kicker">MSC 2027</p>
+    <h1>{resource.title}</h1>
+    <p class="lede">{resource.summary}</p>
+    {
+      resource.externalUrl ? (
+        <div class="doc-actions">
+          <a class="button" href={resource.externalUrl} target="_blank" rel="noopener noreferrer">
+            Open {resource.title}
+          </a>
+        </div>
+      ) : (
+        <p class="status">
+          The official document is not posted yet. This page will carry the link as soon as the
+          organising team publishes it.
+        </p>
+      )
+    }
+  </header>
+</Base>

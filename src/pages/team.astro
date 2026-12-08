@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { team } from '../data/site';
+---
+
+<Base
+  title="Team"
+  description="The organising team for the Model Solvay Conference 2027 at IISER Bhopal."
+>
+  <header class="shell page-intro">
+    <p class="kicker">Physics Club</p>
+    <h1>Team</h1>
+    <p class="lede">
+      The people running MSC 2027. Names will be added here as the committee is confirmed.
+    </p>
+  </header>
+
+  <section class="shell section">
+    <div class="roles">
+      {
+        team.map((group) => (
+          <article class="role">
+            <h2>{group.role}</h2>
+            <p>{group.remit}</p>
+            {group.people.length > 0 ? (
+              <ul>
+                {group.people.map((person) => (
+                  <li>{person}</li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tba">To be announced</p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>

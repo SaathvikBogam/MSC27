@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { conference, resources } from '../data/site';
+import { withBase } from '../lib/paths';
+
+const description = `${conference.name} ${conference.year} at ${conference.host}, hosted by the Physics Club. Theme: ${conference.theme}.`;
+---
+
+<Base title={`${conference.name} ${conference.year}`} description={description}>
+  <section class="shell hero">
+    <div class="hero-copy">
+      <p class="kicker">{conference.organizer}</p>
+      <h1>{conference.name}</h1>
+      <p class="lede">
+        A student conference in the Solvay form, held at {conference.host}. One problem, worked in
+        the open, on {conference.theme.toLowerCase()}.
+      </p>
+      <div class="year-line">
+        <span>{conference.year}</span>
+        <span>{conference.theme}</span>
+        <span>{conference.host}</span>
+      </div>
+    </div>
+    <svg class="orbit" viewBox="0 0 360 360" role="img" aria-label="Decorative orbits">
+      <circle cx="180" cy="180" r="132" fill="none" stroke="#e6c98a" stroke-opacity="0.45" />
+      <ellipse
+        cx="180"
+        cy="180"
+        rx="150"
+        ry="58"
+        fill="none"
+        stroke="#9ee0d6"
+        stroke-opacity="0.8"
+        transform="rotate(-24 180 180)"></ellipse>
+      <ellipse
+        cx="180"
+        cy="180"
+        rx="96"
+        ry="150"
+        fill="none"
+        stroke="#f3ecdf"
+        stroke-opacity="0.28"
+        transform="rotate(18 180 180)"></ellipse>
+      <circle cx="180" cy="180" r="5" fill="#f3ecdf" />
+      <circle cx="312" cy="148" r="4" fill="#e6c98a" />
+      <circle cx="118" cy="54" r="3" fill="#9ee0d6" />
+      <circle cx="78" cy="214" r="3.5" fill="#f3ecdf" />
+    </svg>
+  </section>
+
+  <section class="shell section" id="about">
+    <div class="panel">
+      <p class="kicker">About MSC</p>
+      <div class="about-grid">
+        <div>
+          <h2>A meeting with one problem on the table.</h2>
+          <p>
+            The Solvay Conferences began in Brussels in 1911. They were small and specific: physicists
+            in one room, a problem that would not settle, and time enough to disagree carefully. The
+            Model Solvay Conference keeps that shape. It is a student meeting. A problem is set, teams
+            work it through, and the reasoning is presented in public — in a talk, and on a poster.
+          </p>
+          <p>
+            {conference.year} is hosted at {conference.host} by the Physics Club. The theme is {conference.theme}: the processes that decide what the universe is made of, and the particles that carry those processes.
+          </p>
+        </div>
+        <blockquote class="pull">
+          Bring a solution, then stay for the argument.
+        </blockquote>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>The problem</strong>
+          <span>One statement, shared with every team.</span>
+        </li>
+        <li>
+          <strong>The working</strong>
+          <span>Time to calculate, argue, and write.</span>
+        </li>
+        <li>
+          <strong>The room</strong>
+          <span>Talks and posters, with questions.</span>
+        </li>
+      </ol>
+
+      <div class="resource-list">
+        {
+          resources.map((resource, index) => (
+            <a
+              class="resource-card"
+              href={resource.externalUrl || withBase(`/resources/${resource.slug}`)}
+              {...(resource.externalUrl
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              <em>{String(index + 1).padStart(2, '0')}</em>
+              <strong>{resource.title}</strong>
+              <span>{resource.summary}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

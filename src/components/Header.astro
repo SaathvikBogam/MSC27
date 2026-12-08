@@ -1,0 +1,58 @@
+---
+import { conference, nav } from '../data/site';
+import { isCurrent, withBase } from '../lib/paths';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={withBase('/')}>
+      <span class="brand-mark" aria-hidden="true">MSC</span>
+      <span class="brand-text">
+        <strong>{conference.name}</strong>
+        <span>{conference.host} · {conference.year}</span>
+      </span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      Menu
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={withBase(item.href)}
+            aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('#site-nav');
+
+  if (button instanceof HTMLButtonElement && nav instanceof HTMLElement) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  }
+</script>
