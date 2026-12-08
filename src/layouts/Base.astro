@@ -19,6 +19,26 @@ interface Props {
 const { title, description } = Astro.props;
 const documentTitle = title.includes('2027') ? title : `${title} · MSC 2027`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const particles = [
+  { symbol: 'u', kind: 'quark-up', color: '#ff9c6e', x: 8, y: 17, size: 27, duration: 18, delay: 6, drift: 24 },
+  { symbol: 'd', kind: 'quark-down', color: '#ffd166', x: 18, y: 43, size: 24, duration: 21, delay: 19, drift: -18 },
+  { symbol: 'c', kind: 'quark-up', color: '#ff9c6e', x: 27, y: 11, size: 26, duration: 16, delay: 12, drift: 28 },
+  { symbol: 's', kind: 'quark-down', color: '#ffd166', x: 35, y: 74, size: 24, duration: 22, delay: 2, drift: -22 },
+  { symbol: 't', kind: 'quark-up', color: '#ff9c6e', x: 44, y: 29, size: 29, duration: 19, delay: 17, drift: 16 },
+  { symbol: 'b', kind: 'quark-down', color: '#ffd166', x: 52, y: 62, size: 26, duration: 17, delay: 9, drift: -30 },
+  { symbol: 'e⁻', kind: 'lepton', color: '#8de5d3', x: 61, y: 16, size: 24, duration: 22, delay: 23, drift: 20 },
+  { symbol: 'μ⁻', kind: 'lepton', color: '#8de5d3', x: 69, y: 85, size: 27, duration: 18, delay: 14, drift: -16 },
+  { symbol: 'τ⁻', kind: 'lepton', color: '#8de5d3', x: 78, y: 39, size: 26, duration: 23, delay: 4, drift: 26 },
+  { symbol: 'ν', flavor: 'e', kind: 'neutrino', color: '#9dc7ff', x: 87, y: 13, size: 24, duration: 16, delay: 21, drift: -24 },
+  { symbol: 'ν', flavor: 'μ', kind: 'neutrino', color: '#9dc7ff', x: 94, y: 65, size: 26, duration: 20, delay: 11, drift: 18 },
+  { symbol: 'ν', flavor: 'τ', kind: 'neutrino', color: '#9dc7ff', x: 13, y: 89, size: 24, duration: 18, delay: 16, drift: -28 },
+  { symbol: 'γ', kind: 'photon', color: '#fff09a', x: 31, y: 54, size: 27, duration: 21, delay: 7, drift: 22 },
+  { symbol: 'g', kind: 'gluon', color: '#e695ff', x: 48, y: 92, size: 26, duration: 16, delay: 24, drift: -20 },
+  { symbol: 'W⁺', kind: 'weak-boson', color: '#8ab7ff', x: 74, y: 68, size: 29, duration: 20, delay: 3, drift: 30 },
+  { symbol: 'W⁻', kind: 'weak-boson', color: '#8ab7ff', x: 90, y: 48, size: 27, duration: 23, delay: 18, drift: -26 },
+  { symbol: 'Z⁰', kind: 'weak-boson', color: '#8ab7ff', x: 4, y: 34, size: 27, duration: 18, delay: 5, drift: -24 },
+  { symbol: 'H⁰', kind: 'higgs', color: '#ff93bf', x: 22, y: 80, size: 30, duration: 21, delay: 13, drift: 20 },
+];
 ---
 
 <!doctype html>
@@ -37,6 +57,24 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     </script>
   </head>
   <body>
+    <div class="particle-field" aria-hidden="true">
+      {
+        particles.map((particle) => (
+          <span
+            class={`particle particle--${particle.kind}`}
+            style={`left:${particle.x}%;top:${particle.y}%;--particle-size:${Math.round(particle.size * 0.82)}px;--particle-duration:${particle.duration}s;--particle-delay:-${particle.delay}s;--particle-drift:${particle.drift}px;--particle-color:${particle.color}`}
+          >
+            {particle.kind === 'neutrino' ? (
+              <>
+                {particle.symbol}<sub>{particle.flavor}</sub>
+              </>
+            ) : (
+              particle.symbol
+            )}
+          </span>
+        ))
+      }
+    </div>
     <a class="skip" href="#content">Skip to content</a>
     <Header />
     <main id="content">

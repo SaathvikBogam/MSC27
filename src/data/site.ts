@@ -52,15 +52,28 @@ export const nav = [
 export const socials = [
   {
     label: 'Instagram',
+    mark: 'IG',
     href: 'https://www.instagram.com/phyclub_iiserb/',
   },
   {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/physics-club-iiser-b',
+    label: 'Mail',
+    mark: '@',
+    href: 'mailto:iiserbhopalphyclub@gmail.com',
   },
   {
-    label: 'Club website',
-    href: 'https://phyclub-iiserb.netlify.app/',
+    label: 'YouTube',
+    mark: 'YT',
+    href: 'https://www.youtube.com/@physicsclubiiserb5203',
+  },
+  {
+    label: 'Facebook',
+    mark: 'f',
+    href: 'https://www.facebook.com/ibphyclub',
+  },
+  {
+    label: 'LinkedIn',
+    mark: 'in',
+    href: 'https://www.linkedin.com/company/physics-club-iiser-b',
   },
 ];
 

@@ -11,15 +11,6 @@ const description = `${conference.name} ${conference.year} at ${conference.host}
     <div class="hero-copy">
       <p class="kicker">{conference.organizer}</p>
       <h1>{conference.name}</h1>
-      <p class="lede">
-        A student conference in the Solvay form, held at {conference.host}. One problem, worked in
-        the open, on {conference.theme.toLowerCase()}.
-      </p>
-      <div class="year-line">
-        <span>{conference.year}</span>
-        <span>{conference.theme}</span>
-        <span>{conference.host}</span>
-      </div>
     </div>
     <svg class="orbit" viewBox="0 0 360 360" role="img" aria-label="Decorative orbits">
       <circle cx="180" cy="180" r="132" fill="none" stroke="#e6c98a" stroke-opacity="0.45" />
@@ -53,36 +44,46 @@ const description = `${conference.name} ${conference.year} at ${conference.host}
       <p class="kicker">About MSC</p>
       <div class="about-grid">
         <div>
-          <h2>A meeting with one problem on the table.</h2>
           <p>
-            The Solvay Conferences began in Brussels in 1911. They were small and specific: physicists
-            in one room, a problem that would not settle, and time enough to disagree carefully. The
-            Model Solvay Conference keeps that shape. It is a student meeting. A problem is set, teams
-            work it through, and the reasoning is presented in public — in a talk, and on a poster.
+            Model Solvay Conference is a national-level event organized by the Physics Club of
+            IISER-Bhopal. The event is a near-simulation of the Solvay Conferences first held in 1911,
+            devoted to outstanding preeminent open problems in physics. The Solvay Conference is part
+            of a legendary tradition that has brought together Nobel laureates and other distinguished
+            figures in physics.
           </p>
           <p>
-            {conference.year} is hosted at {conference.host} by the Physics Club. The theme is {conference.theme}: the processes that decide what the universe is made of, and the particles that carry those processes.
+            The event is aimed at providing the students with an opportunity to get acquainted with
+            research aptitude. The problem statements are designed in such a way that it doesn’t demand
+            the correct solution but it needs original critical thinking in order to approach an
+            innovative solution of the problem. This can help students to enhance their understanding
+            of physical concepts, and to develop a more nuanced appreciation of the subject. Attending
+            and presenting at a conference can help students to develop valuable skills such as public
+            speaking, networking, and critical thinking.
+          </p>
+          <p>
+            The event is based on open ended problems and comprises the two rounds: prelim and finals.
+            Participants must submit their solutions to the listed challenging problems, and the
+            qualified teams will have the opportunity to present and defend their solutions against a
+            panel of experts and their peers in the Finals.
           </p>
         </div>
-        <blockquote class="pull">
-          Bring a solution, then stay for the argument.
-        </blockquote>
+        <figure class="about-photo">
+          <img
+            src={withBase('/solvay-conference-1911.png')}
+            alt="Physicists gathered at the First Solvay Conference in 1911"
+            width="960"
+            height="681"
+            loading="lazy"
+          />
+          <figcaption>
+            First Solvay Conference, 1911. Image by Albert K. Johnson, via <a
+              href="https://commons.wikimedia.org/wiki/File:First_solvay_conference_updated.png"
+              target="_blank"
+              rel="noopener noreferrer">Wikimedia Commons</a
+            > (public domain).
+          </figcaption>
+        </figure>
       </div>
-      <ol class="steps">
-        <li>
-          <strong>The problem</strong>
-          <span>One statement, shared with every team.</span>
-        </li>
-        <li>
-          <strong>The working</strong>
-          <span>Time to calculate, argue, and write.</span>
-        </li>
-        <li>
-          <strong>The room</strong>
-          <span>Talks and posters, with questions.</span>
-        </li>
-      </ol>
-
       <div class="resource-list">
         {
           resources.map((resource, index) => (

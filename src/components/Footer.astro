@@ -1,25 +1,53 @@
 ---
-import { conference, socials } from '../data/site';
+import { socials } from '../data/site';
+import { withBase } from '../lib/paths';
 ---
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <div>
-      <strong>{conference.organizer}</strong>
-      <p>
-        {conference.name} {conference.year} is hosted at {conference.place}. The links here are the
-        Physics Club’s public pages.
-      </p>
-    </div>
-    <div class="socials">
-      <span>Socials</span>
+    <nav class="footer-socials" aria-label="Physics Club social links">
       {
         socials.map((social) => (
-          <a href={social.href} target="_blank" rel="noopener noreferrer">
-            {social.label}
+          <a
+            class="social-link"
+            href={social.href}
+            target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+            rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+          >
+            <span class="social-mark" aria-hidden="true">{social.mark}</span>
+            <span>{social.label}</span>
           </a>
         ))
       }
+    </nav>
+    <div class="footer-brand">
+      <p class="footer-motto" lang="sa">अन्वेषण अज्ञानोर्मे अणु:</p>
+      <img
+        src={withBase('/physics-club-logo.png')}
+        alt="IISER Bhopal Physics Club"
+        width="500"
+        height="249"
+      />
     </div>
+    <section class="previous-editions" aria-labelledby="previous-editions-heading">
+      <h2 id="previous-editions-heading">Previous Editions</h2>
+      <a
+        class="edition-link"
+        href="https://sites.google.com/iiserb.ac.in/msc-iiserb-phy-club"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        MSC 2021
+      </a>
+      <a
+        class="edition-link"
+        href="https://model-solvay.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        MSC 2023
+      </a>
+    </section>
+    <p class="copyright">Copyright © 2027, Model Solvay Team</p>
   </div>
 </footer>
