@@ -1,10 +1,13 @@
 ---
-import '@fontsource/fraunces/latin-500.css';
-import '@fontsource/fraunces/latin-600.css';
-import '@fontsource/fraunces/latin-600-italic.css';
-import '@fontsource/outfit/latin-400.css';
-import '@fontsource/outfit/latin-500.css';
-import '@fontsource/outfit/latin-600.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-500.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-700.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/space-grotesk/latin-700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -77,6 +80,64 @@ const particles = [
     </div>
     <a class="skip" href="#content">Skip to content</a>
     <Header />
+    <svg class="constellation-field" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="summer-triangle">
+        <polyline points="1050,155 1280,210 1160,410 1050,155" />
+        <circle cx="1050" cy="155" r="4" />
+        <circle cx="1280" cy="210" r="3.5" />
+        <circle cx="1160" cy="410" r="4" />
+        <text x="1034" y="145">Vega</text>
+        <text x="1290" y="205">Deneb</text>
+        <text x="1170" y="430">Altair</text>
+      </g>
+
+      <g class="constellation constellation--orion">
+        <polyline points="80,620 130,670 190,655 230,700 278,640 220,575 160,595 80,620" />
+        <line x1="130" y1="670" x2="220" y2="575" />
+        <circle cx="80" cy="620" r="3" /><circle cx="130" cy="670" r="2.8" />
+        <circle cx="190" cy="655" r="3.2" /><circle cx="230" cy="700" r="3" />
+        <circle cx="278" cy="640" r="3.2" /><circle cx="220" cy="575" r="3.2" />
+        <circle cx="160" cy="595" r="2.8" />
+        <text x="165" y="735">ORION</text>
+      </g>
+
+      <g class="constellation constellation--ursa-major">
+        <polyline points="400,120 455,155 510,145 560,185 625,175 675,220 730,205" />
+        <circle cx="400" cy="120" r="2.8" /><circle cx="455" cy="155" r="3" />
+        <circle cx="510" cy="145" r="3" /><circle cx="560" cy="185" r="3.2" />
+        <circle cx="625" cy="175" r="2.8" /><circle cx="675" cy="220" r="3" />
+        <circle cx="730" cy="205" r="2.8" />
+        <text x="535" y="105">URSA MAJOR</text>
+      </g>
+
+      <g class="constellation constellation--cassiopeia">
+        <polyline points="720,90 790,135 845,80 915,128 980,82" />
+        <circle cx="720" cy="90" r="2.8" /><circle cx="790" cy="135" r="3" />
+        <circle cx="845" cy="80" r="3.2" /><circle cx="915" cy="128" r="3" />
+        <circle cx="980" cy="82" r="2.8" />
+        <text x="800" y="70">CASSIOPEIA</text>
+      </g>
+
+      <g class="constellation constellation--cygnus">
+        <polyline points="1200,545 1165,600 1128,660 1090,720" />
+        <polyline points="1128,660 1070,625 1030,592" />
+        <polyline points="1128,660 1188,630 1235,610" />
+        <circle cx="1200" cy="545" r="3" /><circle cx="1165" cy="600" r="2.8" />
+        <circle cx="1128" cy="660" r="3.2" /><circle cx="1090" cy="720" r="3" />
+        <circle cx="1070" cy="625" r="2.8" /><circle cx="1030" cy="592" r="2.8" />
+        <circle cx="1188" cy="630" r="2.8" /><circle cx="1235" cy="610" r="3" />
+        <text x="1140" y="750">CYGNUS</text>
+      </g>
+
+      <g class="constellation constellation--southern-cross">
+        <polyline points="850,710 880,810" />
+        <polyline points="810,760 920,766" />
+        <circle cx="850" cy="710" r="3.2" /><circle cx="880" cy="810" r="3" />
+        <circle cx="810" cy="760" r="2.8" /><circle cx="920" cy="766" r="3" />
+        <circle cx="865" cy="760" r="2.5" />
+        <text x="825" y="840">CRUX</text>
+      </g>
+    </svg>
     <main id="content">
       <slot />
     </main>

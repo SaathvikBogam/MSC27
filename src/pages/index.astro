@@ -14,28 +14,30 @@ const description = `${conference.name} ${conference.year} at ${conference.host}
     </div>
     <svg class="orbit" viewBox="0 0 360 360" role="img" aria-label="Decorative orbits">
       <circle cx="180" cy="180" r="132" fill="none" stroke="#e6c98a" stroke-opacity="0.45" />
-      <ellipse
-        cx="180"
-        cy="180"
-        rx="150"
-        ry="58"
-        fill="none"
-        stroke="#9ee0d6"
-        stroke-opacity="0.8"
-        transform="rotate(-24 180 180)"></ellipse>
-      <ellipse
-        cx="180"
-        cy="180"
-        rx="96"
-        ry="150"
-        fill="none"
-        stroke="#f3ecdf"
-        stroke-opacity="0.28"
-        transform="rotate(18 180 180)"></ellipse>
+      <g transform="rotate(-24 180 180)">
+        <ellipse
+          cx="180"
+          cy="180"
+          rx="150"
+          ry="58"
+          fill="none"
+          stroke="#9ee0d6"
+          stroke-opacity="0.8" />
+        <circle cx="180" cy="238" r="5" fill="#e6c98a" />
+      </g>
+      <g transform="rotate(18 180 180)">
+        <ellipse
+          cx="180"
+          cy="180"
+          rx="96"
+          ry="150"
+          fill="none"
+          stroke="#f3ecdf"
+          stroke-opacity="0.28" />
+        <circle cx="180" cy="30" r="3" fill="#9ee0d6" />
+      </g>
       <circle cx="180" cy="180" r="5" fill="#f3ecdf" />
-      <circle cx="312" cy="148" r="4" fill="#e6c98a" />
-      <circle cx="118" cy="54" r="3" fill="#9ee0d6" />
-      <circle cx="78" cy="214" r="3.5" fill="#f3ecdf" />
+      <circle cx="48" cy="180" r="3.5" fill="#f3ecdf" />
     </svg>
   </section>
 

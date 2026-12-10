@@ -10,8 +10,8 @@
   --line: rgba(230, 201, 138, 0.38);
   --panel: rgba(12, 22, 34, 0.78);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-  --serif: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-  --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Space Grotesk", "Segoe UI", sans-serif;
   --content: 1120px;
   color-scheme: dark;
 }
@@ -42,13 +42,8 @@ body {
     radial-gradient(ellipse 30% 26% at 72% 20%, rgba(81, 132, 148, 0.16), transparent 72%),
     radial-gradient(ellipse 70% 45% at 0% -10%, rgba(158, 224, 214, 0.16), transparent 55%),
     radial-gradient(ellipse 55% 40% at 100% 0%, rgba(230, 201, 138, 0.14), transparent 50%),
-    radial-gradient(1px 1px at 8% 18%, rgba(243, 236, 223, 0.9) 50%, transparent 52%),
-    radial-gradient(1px 1px at 18% 72%, rgba(243, 236, 223, 0.55) 50%, transparent 52%),
-    radial-gradient(1.4px 1.4px at 74% 16%, rgba(230, 201, 138, 0.95) 50%, transparent 52%),
-    radial-gradient(1px 1px at 88% 58%, rgba(158, 224, 214, 0.85) 50%, transparent 52%),
-    radial-gradient(1px 1px at 42% 36%, rgba(243, 236, 223, 0.4) 50%, transparent 52%),
-    radial-gradient(1px 1px at 63% 84%, rgba(243, 236, 223, 0.7) 50%, transparent 52%),
-    radial-gradient(1px 1px at 30% 48%, rgba(158, 224, 214, 0.45) 50%, transparent 52%);
+    repeating-radial-gradient(ellipse at 50% 45%, transparent 0 11.5%, rgba(158, 224, 214, 0.025) 11.7% 11.9%, transparent 12.1% 15.5%),
+    linear-gradient(118deg, transparent 0 38%, rgba(158, 224, 214, 0.022) 38.2% 38.35%, transparent 38.5% 100%);
   background-attachment: fixed;
 }
 
@@ -799,6 +794,61 @@ h3 {
 
 .socials a:hover {
   border-bottom-color: var(--brass);
+}
+
+.constellation-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.14;
+}
+
+.constellation-field polyline {
+  fill: none;
+  stroke: var(--ion);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.constellation-field circle {
+  fill: var(--paper);
+  stroke: var(--brass);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.constellation-field text {
+  fill: var(--paper-dim);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.summer-triangle polyline,
+.summer-triangle circle {
+  filter: drop-shadow(0 0 5px rgba(158, 224, 214, 0.45));
+}
+
+.constellation {
+  opacity: 0.72;
+}
+
+.constellation text {
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.summer-triangle {
+  opacity: 1;
+}
+
+.summer-triangle text {
+  font-size: 12px;
+  opacity: 0.8;
 }
 
 @media (max-width: 860px) {
